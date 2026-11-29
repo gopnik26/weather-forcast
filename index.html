@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style/style.css">
+    <title>LARP Weather</title>
+</head>
+<body>
+    <div class="container">
+        <header class="app-header">
+        <a href="#">
+            <svg class="logo_icon"></svg>
+            <span class="logo-text">
+                <span class="logo-text-highlight">LARP</span>
+                WEATHER
+            </span>
+        </a>
+        <form class="search-form" action="/search" role="search">
+            <button type="submit" class="search-btn" aria-label="search">
+                <svg class="search_icon"></svg>
+            </button>
+            <input type="search" class="search-input" placeholder="Search city ...">
+        </form>
+        <div class="controlpanel">
+             <button type="button" class="icon-btn location-btn" aria-label="Use my location">
+                <svg class="geo-icon"></svg>
+            </button>
+        <label class="toggle-switch temp-switch" aria-label="Temperature units">
+            <input type="checkbox" class="toggleCheckBox">
+            <span class="toggle-slaider">
+                <span class="toggl-label-left">°C</span>
+                <span class="toggl-label-right">°F</span>
+            </span>
+        </label>
+
+        <label class="toggle-switch theme-switch" aria-label="Toggle color theme">
+            <input type="checkbox" class="toggleCheckBox">
+            <span class="toggle-slaider">
+                <span class="toggl-label-left"></span>
+                <span class="toggl-label-right"></span>
+            </span>
+        </label>
+        </div>
+        </header>
+
+        <section>
+            <div class="main-info-block">
+                <div class="main-info-text">
+                    <div class="main-info-meta">
+                        <span class="main-info-date"><svg class="main-info-clock"></svg><span class="main-info-date-value">Sat, 28 Nov · 08:38</span></span>
+                        <span class="main-info-live" aria-live="polite">Demo</span>
+                    </div>
+                    <p class="weather-error" role="alert" hidden></p>
+                    <h2 class="main-info-city">Kyiv</h2>
+                    <p class="main-info-region"><svg class="main-info-pin"></svg>Ukraine · 50.45°, 30.52°</p>
+                    <h1 class="main-info-temp">24°</h1>
+                    <h3 class="main-info-desc">Partly cloudy</h3>
+                    <span class="main-info-extra">Feels like 22°</span>
+                    <div class="main-info-pills">
+                        <span class="main-info-pill">💧 73% humidity</span>
+                        <span class="main-info-pill">💨 12 km/h wind</span>
+                    </div>
+                </div>
+                <div class="main-info-anim"><canvas class="main-info-canvas"></canvas></div>
+            </div>
+            <div class="week-weather">
+                <div class="week-header"><svg class="week-header-icon"></svg>                                <h3 class="week-title">7-day forecast</h3></div>
+                <div class="week-list">
+                    <div class="week-row"><span class="week-day">Today</span><span class="week-icon">☀</span><span class="week-percent">10%</span><span class="week-temp-min">18°</span><div class="week-temp-bar"><span class="week-temp-fill"></span></div><span class="week-temp-max">24°</span></div>
+                    <div class="week-row"><span class="week-day">Sun</span><span class="week-icon">🌤</span><span class="week-percent">15%</span><span class="week-temp-min">17°</span><div class="week-temp-bar"><span class="week-temp-fill"></span></div><span class="week-temp-max">23°</span></div>
+                    <div class="week-row"><span class="week-day">Mon</span><span class="week-icon">🌧</span><span class="week-percent">60%</span><span class="week-temp-min">15°</span><div class="week-temp-bar"><span class="week-temp-fill"></span></div><span class="week-temp-max">20°</span></div>
+                    <div class="week-row"><span class="week-day">Tue</span><span class="week-icon">⛅</span><span class="week-percent">25%</span><span class="week-temp-min">16°</span><div class="week-temp-bar"><span class="week-temp-fill"></span></div><span class="week-temp-max">21°</span></div>
+                    <div class="week-row"><span class="week-day">Wed</span><span class="week-icon">☁</span><span class="week-percent">20%</span><span class="week-temp-min">14°</span><div class="week-temp-bar"><span class="week-temp-fill"></span></div><span class="week-temp-max">19°</span></div>
+                    <div class="week-row"><span class="week-day">Thu</span><span class="week-icon">🌦</span><span class="week-percent">45%</span><span class="week-temp-min">15°</span><div class="week-temp-bar"><span class="week-temp-fill"></span></div><span class="week-temp-max">22°</span></div>
+                    <div class="week-row"><span class="week-day">Fri</span><span class="week-icon">☀</span><span class="week-percent">5%</span><span class="week-temp-min">18°</span><div class="week-temp-bar"><span class="week-temp-fill"></span></div><span class="week-temp-max">25°</span></div>
+                </div>
+                <span class="week-range">Powered by <a href="https://www.weatherapi.com/" target="_blank" rel="noopener noreferrer">WeatherAPI.com</a></span>
+            </div>
+            <div class="today-weather">
+                <div class="today-head">
+                    <svg class="today-head-icon"></svg>
+                    <h3 class="today-title">Hourly forecast</h3>
+                    <div class="today-nav">
+                        <button type="button" class="today-btn today-prev" aria-label="Scroll hourly forecast left"><span aria-hidden="true">‹</span></button>
+                        <button type="button" class="today-btn today-next" aria-label="Scroll hourly forecast right"><span aria-hidden="true">›</span></button>
+                    </div>
+                </div>
+                <div class="today-list">
+                    <div class="today-item"><h3 class="today-time">00:00</h3><svg class="today-icon"></svg><span class="today-percent">1%</span><h4 class="today-temp">1</h4></div>
+                    <div class="today-item"><h3 class="today-time">00:00</h3><svg class="today-icon"></svg><span class="today-percent">1%</span><h4 class="today-temp">1</h4></div>
+                    <div class="today-item"><h3 class="today-time">00:00</h3><svg class="today-icon"></svg><span class="today-percent">1%</span><h4 class="today-temp">1</h4></div>
+                    <div class="today-item"><h3 class="today-time">00:00</h3><svg class="today-icon"></svg><span class="today-percent">1%</span><h4 class="today-temp">1</h4></div>
+                    <div class="today-item"><h3 class="today-time">00:00</h3><svg class="today-icon"></svg><span class="today-percent">1%</span><h4 class="today-temp">1</h4></div>
+                    <div class="today-item"><h3 class="today-time">00:00</h3><svg class="today-icon"></svg><span class="today-percent">1%</span><h4 class="today-temp">1</h4></div>
+                    <div class="today-item"><h3 class="today-time">00:00</h3><svg class="today-icon"></svg><span class="today-percent">1%</span><h4 class="today-temp">1</h4></div>
+                    <div class="today-item"><h3 class="today-time">00:00</h3><svg class="today-icon"></svg><span class="today-percent">1%</span><h4 class="today-temp">1</h4></div>
+                    <div class="today-item"><h3 class="today-time">00:00</h3><svg class="today-icon"></svg><span class="today-percent">1%</span><h4 class="today-temp">1</h4></div>
+                    <div class="today-item"><h3 class="today-time">00:00</h3><svg class="today-icon"></svg><span class="today-percent">1%</span><h4 class="today-temp">1</h4></div>
+                    <div class="today-item"><h3 class="today-time">00:00</h3><svg class="today-icon"></svg><span class="today-percent">1%</span><h4 class="today-temp">1</h4></div>
+                    <div class="today-item"><h3 class="today-time">00:00</h3><svg class="today-icon"></svg><span class="today-percent">1%</span><h4 class="today-temp">1</h4></div>
+                    <div class="today-item"><h3 class="today-time">00:00</h3><svg class="today-icon"></svg><span class="today-percent">1%</span><h4 class="today-temp">1</h4></div>
+                    <div class="today-item"><h3 class="today-time">00:00</h3><svg class="today-icon"></svg><span class="today-percent">1%</span><h4 class="today-temp">1</h4></div>
+                    <div class="today-item"><h3 class="today-time">00:00</h3><svg class="today-icon"></svg><span class="today-percent">1%</span><h4 class="today-temp">1</h4></div>
+                    <div class="today-item"><h3 class="today-time">00:00</h3><svg class="today-icon"></svg><span class="today-percent">1%</span><h4 class="today-temp">1</h4></div>
+                    <div class="today-item"><h3 class="today-time">00:00</h3><svg class="today-icon"></svg><span class="today-percent">1%</span><h4 class="today-temp">1</h4></div>
+                    <div class="today-item"><h3 class="today-time">00:00</h3><svg class="today-icon"></svg><span class="today-percent">1%</span><h4 class="today-temp">1</h4></div>
+                    <div class="today-item"><h3 class="today-time">00:00</h3><svg class="today-icon"></svg><span class="today-percent">1%</span><h4 class="today-temp">1</h4></div>
+                    <div class="today-item"><h3 class="today-time">00:00</h3><svg class="today-icon"></svg><span class="today-percent">1%</span><h4 class="today-temp">1</h4></div>
+                    <div class="today-item"><h3 class="today-time">00:00</h3><svg class="today-icon"></svg><span class="today-percent">1%</span><h4 class="today-temp">1</h4></div>
+                    <div class="today-item"><h3 class="today-time">00:00</h3><svg class="today-icon"></svg><span class="today-percent">1%</span><h4 class="today-temp">1</h4></div>
+                    <div class="today-item"><h3 class="today-time">00:00</h3><svg class="today-icon"></svg><span class="today-percent">1%</span><h4 class="today-temp">1</h4></div>
+                    <div class="today-item"><h3 class="today-time">00:00</h3><svg class="today-icon"></svg><span class="today-percent">1%</span><h4 class="today-temp">1</h4></div>
+                    <p class="today-empty" role="status" aria-live="polite" hidden></p>
+                </div>
+            </div>
+        </section>
+        <section class="metric-grid metric-grid-primary">
+            <div class="dop-info metric-card uv-index-card" data-uv-index="5.2">
+                <div class="metric-card-head">
+                    <span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg></span>
+                    <h3 class="metric-title">UV Index</h3>
+                    <span class="metric-badge badge-green">Moderate</span>
+                </div>
+                <h2 class="dop-info-value metric-value">5.2</h2>
+                <div class="dop-info-bar uv-index-bar" role="meter" aria-label="UV Index" aria-valuemin="0" aria-valuemax="11" aria-valuenow="5.2"><span class="dop-info-seg is-filled"></span><span class="dop-info-seg is-filled"></span><span class="dop-info-seg is-filled"></span><span class="dop-info-seg is-filled"></span><span class="dop-info-seg is-filled"></span><span class="dop-info-seg"></span><span class="dop-info-seg"></span><span class="dop-info-seg"></span><span class="dop-info-seg"></span><span class="dop-info-seg"></span><span class="dop-info-seg"></span></div>
+                <div class="dop-info-scale metric-scale"><span>0</span><span>3</span><span>6</span><span>8</span><span>11+</span></div>
+                <p class="metric-note">Protection recommended outdoors.</p>
+            </div>
+            <div class="dop-info metric-card wind-card">
+                <div class="metric-card-head">
+                    <span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h12a3 3 0 1 0-3-3M2 12h17a2.5 2.5 0 1 1-2.5 2.5M4 16h8a2 2 0 1 1-2 2"></path></svg></span>
+                    <h3 class="metric-title">Wind</h3>
+                    <span class="metric-badge badge-neutral">Moderate breeze</span>
+                </div>
+                <div class="wind-layout">
+                    <div>
+                        <h2 class="metric-value"><span class="wind-speed-value">7.4</span><small>m/s</small></h2>
+                        <span class="metric-badge badge-amber">Gusts 13.1 m/s</span>
+                        <p class="metric-note">From WSW · 240°</p>
+                    </div>
+                    <div class="wind-compass" aria-label="Wind direction: west-southwest">
+                        <span class="compass-n">N</span><span class="compass-e">E</span><span class="compass-s">S</span><span class="compass-w">W</span>
+                        <i class="compass-needle"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="dop-info metric-card humidity-card" data-humidity="78">
+                <div class="metric-card-head">
+                    <span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5S5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.5 12 2.5Z"></path></svg></span>
+                    <h3 class="metric-title">Humidity</h3>
+                </div>
+                <div class="humidity-layout">
+                    <div><h2 class="metric-value"><span class="humidity-value">78</span><small>%</small></h2><span class="metric-badge badge-blue">Dew point 4°</span></div>
+                    <svg class="humidity-drop" viewBox="0 0 90 110" role="meter" aria-label="Humidity" aria-valuemin="0" aria-valuemax="100" aria-valuenow="78">
+                        <defs><clipPath id="humidity-drop-clip"><path d="M45 5C35 22 12 48 12 67a33 33 0 0 0 66 0C78 48 55 22 45 5Z"></path></clipPath></defs>
+                        <rect class="humidity-water" x="0" y="24.2" width="90" height="85.8" clip-path="url(#humidity-drop-clip)"></rect>
+                        <path class="humidity-drop-outline" d="M45 5C35 22 12 48 12 67a33 33 0 0 0 66 0C78 48 55 22 45 5Z"></path>
+                        <path class="drop-shine" d="M24 67c0-11 11-27 21-40"></path>
+                    </svg>
+                </div>
+                <p class="metric-note">Dry and comfortable. Air feels heavy; expect damp surfaces.</p>
+            </div>
+            <div class="dop-info metric-card air-quality-card">
+                <div class="metric-card-head">
+                    <span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v11M8 14l3-3 2 2 4-5"></path></svg></span>
+                    <h3 class="metric-title">Air quality</h3>
+                    <span class="metric-badge badge-green">Good</span>
+                </div>
+                <div class="aqi-reading"><h2 class="metric-value">24</h2><span>PM2.5 · 6 µg/m³</span></div>
+                <div class="aqi-scale" role="img" aria-label="Air quality: good"><span></span><span></span><span></span><span></span><span></span><i></i></div>
+                <p class="metric-note"><strong>Good.</strong> Air is clean. Enjoy outdoor activity.</p>
+            </div>
+        </section>
+        <section class="metric-grid metric-grid-secondary">
+            <div class="dop-info2 metric-card metric-card-large pressure-card">
+                <div class="metric-card-head">
+                    <span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0M12 14l4-5M7 18h10"></path></svg></span>
+                    <h3 class="metric-title">Pressure</h3>
+                    <div class="metric-unit-toggle"><span class="selected">hPa</span><span>mmHg</span></div>
+                </div>
+                <div class="pressure-layout">
+                    <svg class="pressure-gauge" viewBox="0 0 150 112" aria-hidden="true">
+                        <path d="M24 91a53 53 0 0 1 8-63" stroke="#ef5261"></path>
+                        <path d="M32 28a53 53 0 0 1 26-18" stroke="#ffad20"></path>
+                        <path d="M58 10a53 53 0 0 1 34 1" stroke="#36bce9"></path>
+                        <path d="M92 11a53 53 0 0 1 34 80" stroke="#24c475"></path>
+                        <path class="gauge-needle" d="M75 82 57 33"></path><circle class="gauge-center" cx="75" cy="82" r="7"></circle>
+                        <text class="gauge-pressure" x="75" y="106" text-anchor="middle">1004</text><text class="gauge-unit" x="75" y="117" text-anchor="middle">hPa</text>
+                    </svg>
+                    <div class="pressure-details"><span class="metric-badge badge-amber">↓ Falling</span><span class="pressure-delta">-1.8 hPa / 3h</span><p class="metric-note">Falling pressure often signals unsettled weather.</p></div>
+                </div>
+            </div>
+            <div class="dop-info2 metric-card metric-card-large visibility-card">
+                <div class="metric-card-head">
+                    <span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg></span>
+                    <h3 class="metric-title">Visibility</h3>
+                    <span class="metric-badge badge-green">Clear</span>
+                </div>
+                <div class="visibility-reading"><h2 class="metric-value"><span class="visibility-value">18</span><small>km</small></h2>
+                    <svg class="visibility-scene" viewBox="0 0 180 85" aria-hidden="true"><rect x="1" y="1" width="178" height="83" rx="12"></rect><circle cx="142" cy="17" r="8"></circle><path d="m8 63 36-25 23 16 33-31 34 34 19-14 19 18v17H8Z"></path></svg>
+                </div>
+                <div class="visibility-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="visibility-scale"><span>0 km</span><span>10</span><span>20+ km</span></div>
+                <p class="metric-note">Distant landmarks are sharp and easy to see.</p>
+            </div>
+            <div class="dop-info2 metric-card metric-card-large sunrise-card" data-sunrise="05:42" data-sunset="21:18">
+                <div class="metric-card-head">
+                    <span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 3v3m-8 2 2 2m14-2-2 2"></path></svg></span>
+                    <h3 class="metric-title">Sunrise &amp; sunset</h3>
+                    <span class="metric-badge badge-amber daylight-duration">15h 36m daylight</span>
+                </div>
+                <svg class="sunrise-arc" viewBox="0 0 400 165" aria-hidden="true">
+                    <path class="arc-base" d="M28 140H372"></path>
+                    <path class="arc-dashed" d="M28 140A172 115 0 0 1 372 140"></path>
+                    <path class="arc-sun" d="M28 140A172 115 0 0 1 372 140"></path>
+                    <circle class="sunrise-point" cx="28" cy="140" r="7"></circle><circle class="sunset-point" cx="372" cy="140" r="7"></circle>
+                    <circle class="sun-position" cx="0" cy="0" r="18"></circle>
+                </svg>
+                <div class="sunrise-times"><strong class="sunrise-time">05:42</strong><strong class="sunset-time">21:18</strong></div>
+                <p class="sunset-countdown"><span class="sun-countdown-label">Sunset in</span> <strong class="sun-countdown-value">7h 16m</strong></p>
+            </div>
+        </section>
+        <section class="space-weather">
+            <header class="space-weather-header">
+                <div class="space-weather-title">
+                    <span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"></path><circle cx="12" cy="12" r="5"></circle></svg></span>
+                    <h2>Space weather &amp; geomagnetic storms</h2>
+                </div>
+                <span class="feed-status"><i></i>Simulated live feed</span>
+            </header>
+            <div class="space-weather-grid">
+                <div class="kp-panel">
+                    <span class="space-eyebrow">Planetary K-index</span>
+                    <div class="kp-reading">5 <span>Kp / 9</span></div>
+                    <div class="storm-alert"><span>⚠</span> Kp 5 - Minor Storm <b>G1</b></div>
+                    <div class="kp-index">
+                        <span class="kp-safe">0</span><span class="kp-safe">1</span><span class="kp-safe">2</span><span class="kp-safe">3</span>
+                        <span class="kp-unsettled">4</span><span class="kp-storm">5</span><span class="kp-storm">6</span><span class="kp-storm">7</span><span class="kp-storm">8</span><span class="kp-storm">9</span>
+                    </div>
+                    <div class="kp-levels"><span></span><span></span><span></span><span></span><span></span><b>G1</b><b>G2</b><b>G3</b><b>G4</b><b>G5</b></div>
+                    <div class="kp-legend"><span class="legend-safe">0–3 Quiet</span><span class="legend-unsettled">4 Unsettled</span><span class="legend-storm">5–9 Storm</span></div>
+                </div>
+                <div class="kp-history">
+                    <div class="kp-history-head">
+                        <span class="space-eyebrow">Last 24 hours · 3-hour steps · UTC</span>
+                        <span class="metric-badge badge-coral">12–15 · Kp 5 · Minor Storm</span>
+                    </div>
+                    <div class="kp-chart">
+                        <div class="kp-threshold threshold-storm">Storm · 5</div>
+                        <div class="kp-threshold threshold-unsettled">Unsettled · 4</div>
+                        <div class="kp-bars">
+                            <div class="kp-bar-item"><b>2</b><i class="kp-safe" style="--bar-height:30%"></i><span>15</span></div>
+                            <div class="kp-bar-item"><b>2</b><i class="kp-safe" style="--bar-height:30%"></i><span>18</span></div>
+                            <div class="kp-bar-item"><b>3</b><i class="kp-safe" style="--bar-height:43%"></i><span>21</span></div>
+                            <div class="kp-bar-item"><b>4</b><i class="kp-unsettled" style="--bar-height:54%"></i><span>00</span></div>
+                            <div class="kp-bar-item"><b>3</b><i class="kp-safe" style="--bar-height:43%"></i><span>03</span></div>
+                            <div class="kp-bar-item"><b>5</b><i class="kp-storm" style="--bar-height:68%"></i><span>06</span></div>
+                            <div class="kp-bar-item"><b>6</b><i class="kp-storm kp-severe" style="--bar-height:82%"></i><span>09</span></div>
+                            <div class="kp-bar-item"><b>5</b><i class="kp-storm" style="--bar-height:68%"></i><span>Now</span></div>
+                        </div>
+                    </div>
+                    <div class="kp-legend chart-legend"><span class="legend-safe">Safe &lt; 4</span><span class="legend-unsettled">Unsettled 4</span><span class="legend-storm">Storm ≥ 5</span></div>
+                </div>
+                <div class="solar-conditions">
+                    <div class="solar-wind-card">
+                        <div class="solar-card-head"><span class="space-eyebrow">Solar wind</span><span class="metric-badge badge-amber">Fast</span></div>
+                        <div class="solar-wind-value">505<small>km/s</small></div>
+                        <svg class="solar-wind-chart" viewBox="0 0 280 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24 18 26 34 19 52 28 70 39 88 43 106 54 124 48 142 51 160 42 178 31 196 37 214 36 232 45 250 47 268 40 280 44v16H0Z"></path><path class="wind-line" d="M0 24 18 26 34 19 52 28 70 39 88 43 106 54 124 48 142 51 160 42 178 31 196 37 214 36 232 45 250 47 268 40 280 44"></path></svg>
+                        <div class="solar-tags"><span>Bz −6 nT</span><span>12 p/cm³</span></div>
+                    </div>
+                    <div class="flare-card">
+                        <span class="space-eyebrow">Flare probability · 24h</span>
+                        <div class="flare-probabilities"><span class="flare-m">⚡ M-class 35%</span><span class="flare-x">X-class 8%</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="wellbeing-impact">
+                <span class="wellbeing-icon">♡</span>
+                <div class="wellbeing-copy">
+                    <h3>Well-being impact</h3>
+                    <p>Minor geomagnetic storm. Weather-sensitive people may notice headaches, tiredness, light sleep or blood-pressure swings. Keep a steady routine and drink water.</p>
+                    <strong>Aurora chance in Reykjavík: <em>High</em></strong>
+                </div>
+                <div class="wellbeing-tags"><span>Headache: Moderate</span><span>Sleep: Restless</span><span>Mood: Edgy</span></div>
+            </div>
+        </section>
+        <section class="map">
+            <div class="map-head">
+                <svg class="map-icon"></svg>
+                <h3 class="map-title">Text</h3>
+                <span class="map-sub">Text</span>
+            </div>
+            <div class="map-body">
+                <div class="map-view">
+                    <canvas class="map-canvas"></canvas>
+                    <div class="map-zoom">
+                        <button type="button" class="map-zoom-btn map-zoom-in" aria-label="zoom in">+</button>
+                        <button type="button" class="map-zoom-btn map-zoom-out" aria-label="zoom out">-</button>
+                    </div>
+                    <span class="map-zoom-level">100%</span>
+                    <div class="map-legend"><span>Text</span><span class="map-legend-bar"></span><span>Text</span></div>
+                </div>
+                <div class="map-side">
+                    <div class="map-side-item">
+                        <span class="map-label">Text</span>
+                        <div class="map-stat"><span class="map-stat-name">Text</span><b class="map-stat-value">1</b></div>
+                        <div class="map-stat"><span class="map-stat-name">Text</span><b class="map-stat-value">1</b></div>
+                        <div class="map-stat"><span class="map-stat-name">Text</span><b class="map-stat-value">1</b></div>
+                    </div>
+                    <div class="map-side-item">
+                        <span class="map-label">Text</span>
+                        <div class="map-outlook-bars"><button type="button" class="map-outlook-bar"></button><button type="button" class="map-outlook-bar"></button><button type="button" class="map-outlook-bar"></button><button type="button" class="map-outlook-bar"></button><button type="button" class="map-outlook-bar"></button><button type="button" class="map-outlook-bar"></button><button type="button" class="map-outlook-bar"></button><button type="button" class="map-outlook-bar"></button><button type="button" class="map-outlook-bar"></button><button type="button" class="map-outlook-bar"></button><button type="button" class="map-outlook-bar"></button><button type="button" class="map-outlook-bar"></button><button type="button" class="map-outlook-bar"></button></div>
+                        <div class="map-outlook-scale"><span>Text</span><span>Text</span><span>Text</span></div>
+                    </div>
+                    <span class="map-note">Text</span>
+                </div>
+            </div>
+            <div class="map-slider">
+                <button type="button" class="map-play" aria-label="play"><svg class="map-play-icon"></svg></button>
+                <div class="map-timeline">
+                    <input type="range" class="map-range" min="0" max="100" value="50">
+                    <div class="map-times"><span class="map-time">00:00</span><span class="map-time">00:00</span><span class="map-time">00:00</span><span class="map-time">00:00</span><span class="map-time">00:00</span><span class="map-time">00:00</span><span class="map-time">00:00</span></div>
+                </div>
+                <span class="map-current">00:00</span>
+                <button type="button" class="map-speed">1x</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
