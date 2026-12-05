@@ -1234,6 +1234,12 @@ body>.container>section:nth-of-type(1) {
     display: none;
 }
 
+.theme-switch .theme-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 .theme-switch .toggle-slaider::before,
 .theme-switch .toggle-slaider::after {
     position: absolute;
@@ -1979,6 +1985,12 @@ body>.container>section:nth-of-type(1) {
     fill: #c69b52;
     stroke: #e0e6ef;
     filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .3));
+}
+
+.sunrise-card .sunrise-arc .sun-position {
+    fill: #ffc02e;
+    stroke: #fff1bd;
+    filter: drop-shadow(0 0 8px rgba(255, 184, 35, .9));
 }
 
 .space-weather {
