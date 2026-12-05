@@ -383,13 +383,33 @@ function updateWeatherDashboard(data) {
 
     const visibilityCard = document.querySelector(".visibility-card");
     const visibility = Number(current.vis_km);
+    if (!Number.isFinite(visibility) || visibility < 0) {
+        throw new RangeError("Visibility must be a non-negative number.");
+    }
+
     visibilityCard.querySelector(".visibility-value").textContent = rounded(visibility);
-    const visibilityLabel = visibility >= 10 ? "Good" : visibility >= 4 ? "Moderate" : "Low";
-    visibilityCard.querySelector(".metric-card-head .metric-badge").textContent = visibilityLabel;
-    visibilityCard.querySelector(".visibility-card .metric-note").textContent = `${visibilityLabel} visibility.`;
-    visibilityCard.querySelectorAll(".visibility-bars i").forEach((bar, index) => {
-        bar.style.background = index < Math.ceil(Math.min(visibility, 20) / 2) ? "#26bdec" : "transparent";
+    const visibilityLevel = visibility >= 10
+        ? { label: "Good", badge: "badge-green", note: "Distant landmarks are clear and easy to see." }
+        : visibility >= 4
+            ? { label: "Moderate", badge: "badge-amber", note: "Some distant landmarks may look hazy or blurred." }
+            : { label: "Low", badge: "badge-coral", note: "Visibility is limited; nearby objects may be difficult to see." };
+
+    const badge = visibilityCard.querySelector(".metric-card-head .metric-badge");
+    badge.textContent = visibilityLevel.label;
+    badge.classList.remove("badge-green", "badge-amber", "badge-coral");
+    badge.classList.add(visibilityLevel.badge);
+    visibilityCard.querySelector(".metric-note").textContent = visibilityLevel.note;
+
+    const bars = visibilityCard.querySelectorAll(".visibility-bars i");
+    const filledBars = Math.round(Math.min(visibility, 10));
+    bars.forEach((bar, index) => {
+        bar.classList.toggle("is-filled", index < filledBars);
+        bar.style.background = index < filledBars ? "#26bdec" : "transparent";
     });
+    const marker = visibilityCard.querySelector(".visibility-scene circle");
+    if (marker) {
+        marker.setAttribute("cx", String(142 * Math.min(visibility, 20) / 20));
+    }
 
     updateAirQuality(current.air_quality);
     updateForecast(forecastDays);
