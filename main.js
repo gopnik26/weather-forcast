@@ -431,6 +431,180 @@ async function loadWeather(city = "Kyiv") {
 
 window.loadWeather = loadWeather;
 
+function getKpLevel(kp) {
+    if (kp >= 5) {
+        const storm = [
+            null,
+            null,
+            null,
+            null,
+            null,
+            { name: "Minor Storm", g: "G1" },
+            { name: "Moderate Storm", g: "G2" },
+            { name: "Strong Storm", g: "G3" },
+            { name: "Severe Storm", g: "G4" },
+            { name: "Extreme Storm", g: "G5" },
+        ][Math.min(9, Math.round(kp))];
+        return storm || { name: "Storm", g: "G1" };
+    }
+    if (kp >= 4) return { name: "Unsettled", g: "" };
+    return { name: "Quiet", g: "" };
+}
+
+function getActiveRow(rows, valueSelector) {
+    if (!Array.isArray(rows)) return null;
+    return rows.find(row => row.active && valueSelector(row) != null) ||
+        rows.find(row => valueSelector(row) != null) ||
+        null;
+}
+
+function updateSolarWindChart(rows) {
+    if (!Array.isArray(rows) || !rows.length) return;
+
+    const values = rows
+        .filter(row => row.active && Number.isFinite(Number(row.proton_speed)))
+        .slice(0, 16)
+        .reverse()
+        .map(row => Number(row.proton_speed));
+    if (!values.length) return;
+
+    const svg = document.querySelector(".solar-wind-chart");
+    const width = 280;
+    const height = 60;
+    const min = Math.min(...values);
+    const max = Math.max(...values);
+    const range = Math.max(1, max - min);
+    const points = values.map((value, index) => {
+        const x = values.length === 1 ? 0 : index * width / (values.length - 1);
+        const y = height - 8 - ((value - min) / range) * 38;
+        return [x, y];
+    });
+    const line = points.map(([x, y], index) =>
+        `${index === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
+    const area = `${line} L${width} ${height} L0 ${height} Z`;
+    svg.querySelector("path:first-child").setAttribute("d", area);
+    svg.querySelector(".wind-line").setAttribute("d", line);
+}
+
+function updateSpaceWeather(data) {
+    if (!data || !Array.isArray(data.kp) || !data.kp.length) {
+        document.querySelector(".feed-status").lastChild.textContent = " NOAA feed unavailable";
+        return;
+    }
+
+    const orderedKp = [...data.kp].sort((a, b) =>
+        new Date(a.time_tag).getTime() - new Date(b.time_tag).getTime());
+    const latest = orderedKp[orderedKp.length - 1];
+    const kp = Number(latest.Kp);
+    if (!Number.isFinite(kp)) return;
+
+    const roundedKp = Math.round(kp);
+    const level = getKpLevel(kp);
+    document.querySelector(".kp-reading").childNodes[0].nodeValue =
+        `${roundedKp} `;
+    document.querySelector(".storm-alert").innerHTML =
+        `<span>⚠</span> Kp ${roundedKp} - ${level.name}` +
+        (level.g ? ` <b>${level.g}</b>` : "");
+
+    document.querySelectorAll(".kp-index span").forEach((cell, index) => {
+        cell.classList.toggle("is-selected", index === roundedKp);
+    });
+
+    const historyRows = orderedKp.slice(-8);
+    const barItems = document.querySelectorAll(".kp-bar-item");
+    historyRows.forEach((row, index) => {
+        if (!barItems[index]) return;
+        const value = Number(row.Kp);
+        const bar = barItems[index];
+        bar.querySelector("b").textContent = roundedKp === Math.round(value)
+            ? Math.round(value)
+            : value.toFixed(1).replace(".0", "");
+        bar.querySelector("i").style.setProperty("--bar-height", `${Math.min(100, value / 9 * 100)}%`);
+        bar.querySelector("i").className =
+            value >= 5 ? "kp-storm" : value >= 4 ? "kp-unsettled" : "kp-safe";
+        if (index === historyRows.length - 1) {
+            bar.querySelector("span").textContent = "Now";
+        } else {
+            const date = new Date(row.time_tag);
+            bar.querySelector("span").textContent =
+                Number.isNaN(date.getTime()) ? "" :
+                    date.toISOString().slice(11, 16).replace(":00", "");
+        }
+    });
+
+    const historyHead = document.querySelector(".kp-history-head");
+    const historyBadge = historyHead.querySelector(".metric-badge");
+    historyBadge.textContent =
+        historyRows.length ? `${historyRows.map(row =>
+            new Date(row.time_tag).toISOString().slice(11, 13)).join("–")} · Kp ${roundedKp} · ${level.name}` :
+            `Kp ${roundedKp} · ${level.name}`;
+
+    const windRow = getActiveRow(data.wind, row => row.proton_speed);
+    if (windRow) {
+        const speed = Number(windRow.proton_speed);
+        document.querySelector(".solar-wind-value").innerHTML =
+            `${Math.round(speed)}<small>km/s</small>`;
+        document.querySelector(".solar-card-head .metric-badge").textContent =
+            speed >= 500 ? "Fast" : speed >= 400 ? "Elevated" : "Normal";
+    }
+
+    const magneticRow = getActiveRow(data.magnetic, row => row.bz_gsm);
+    if (magneticRow) {
+        const bz = Number(magneticRow.bz_gsm);
+        const densityRow = windRow;
+        const density = densityRow ? Number(densityRow.proton_density) : NaN;
+        const tags = document.querySelector(".solar-tags");
+        tags.innerHTML =
+            `<span>Bz ${bz >= 0 ? "+" : "−"}${Math.abs(bz).toFixed(1)} nT</span>` +
+            `<span>${Number.isFinite(density) ? density.toFixed(1) : "—"} p/cm³</span>`;
+    }
+    updateSolarWindChart(data.wind);
+
+    if (Array.isArray(data.probabilities) && data.probabilities.length) {
+        const probability = data.probabilities[0];
+        document.querySelector(".flare-m").textContent =
+            `⚡ M-class ${probability.m_class_1_day ?? "—"}%`;
+        document.querySelector(".flare-x").textContent =
+            `X-class ${probability.x_class_1_day ?? "—"}%`;
+    }
+
+    const copy = document.querySelector(".wellbeing-copy");
+    const levelText = roundedKp >= 5
+        ? `${level.name}. Weather-sensitive people may notice headaches, tiredness, light sleep or blood-pressure swings.`
+        : roundedKp >= 4
+            ? "Unsettled geomagnetic conditions. Sensitive people may notice mild tiredness or sleep changes."
+            : "Geomagnetic conditions are quiet. No significant weather-sensitive impact is expected.";
+    copy.querySelector("p").textContent = levelText;
+    const aurora = roundedKp >= 7 ? "Very high" : roundedKp >= 5 ? "High" : roundedKp >= 4 ? "Moderate" : "Low";
+    copy.querySelector("strong em").textContent = aurora;
+    const impactTags = document.querySelectorAll(".wellbeing-tags span");
+    if (impactTags.length === 3) {
+        impactTags[0].textContent =
+            `Headache: ${roundedKp >= 7 ? "High" : roundedKp >= 5 ? "Moderate" : roundedKp >= 4 ? "Low" : "Minimal"}`;
+        impactTags[1].textContent =
+            `Sleep: ${roundedKp >= 7 ? "Restless" : roundedKp >= 5 ? "Unsettled" : roundedKp >= 4 ? "Sensitive" : "Normal"}`;
+        impactTags[2].textContent =
+            `Mood: ${roundedKp >= 7 ? "Severe" : roundedKp >= 5 ? "Edgy" : roundedKp >= 4 ? "Sensitive" : "Stable"}`;
+    }
+    document.querySelector(".feed-status").lastChild.textContent = " Live NOAA feed";
+}
+
+async function loadSpaceWeather() {
+    try {
+        const response = await fetch("/api/space-weather");
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Space-weather API error.");
+        updateSpaceWeather(data);
+    } catch (error) {
+        console.error("Space-weather update failed:", error);
+        document.querySelector(".feed-status").lastChild.textContent = " NOAA feed unavailable";
+    }
+}
+
+window.updateSpaceWeather = updateSpaceWeather;
+loadSpaceWeather();
+window.setInterval(loadSpaceWeather, 15 * 60_000);
+
 document.querySelector(".search-form").addEventListener("submit", event => {
     event.preventDefault();
     const city = document.querySelector(".search-input").value.trim();

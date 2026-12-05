@@ -2034,9 +2034,10 @@ body>.container>section:nth-of-type(1) {
     background: #793b43;
 }
 
-.kp-index .kp-storm:nth-child(6) {
+.kp-index span.is-selected {
     outline: 2px solid #e8edf4;
     outline-offset: 2px;
+    box-shadow: 0 0 0 2px #1a2941;
 }
 
 .kp-levels {
