@@ -453,3 +453,8 @@ document.querySelector(".location-btn").addEventListener("click", () => {
 
 loadWeather();
 window.setInterval(() => loadWeather(document.querySelector(".main-info-city").textContent), 10 * 60_000);
+document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+        loadWeather(document.querySelector(".main-info-city").textContent);
+    }
+});

@@ -1,0 +1,9 @@
+{
+  "name": "larp-weather",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes vercel dev",
+    "deploy": "npx --yes vercel --prod"
+  }
+}
