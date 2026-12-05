@@ -106,10 +106,17 @@ body.light {
     width: 42px;
     height: 40px;
     font-size: 18px;
+    display: grid;
+    place-items: center;
 }
 
-.search_icon::before {
-    content: "\2315";
+.search_icon {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
 }
 
 .search-input {
@@ -228,19 +235,26 @@ body.light {
 }
 
 .theme-switch input:checked + .toggle-slaider {
-    background: #347b91;
+    background: linear-gradient(90deg, #347b91 0 50%, var(--panel) 50%);
 }
 
 .theme-switch .toggle-slaider {
     min-width: 62px;
+    transition: background .2s ease;
 }
 
-.theme-switch .toggle-slaider::before {
-    content: "\2600";
+.theme-switch input:not(:checked) + .toggle-slaider {
+    background: linear-gradient(90deg, var(--panel) 0 50%, #347b91 50%);
 }
 
-.theme-switch .toggle-slaider::after {
-    content: "\263E";
+.theme-switch input:not(:checked) + .toggle-slaider .toggl-label-right,
+.theme-switch input:checked + .toggle-slaider .toggl-label-left {
+    color: #fff;
+}
+
+.theme-switch .toggl-label-left,
+.theme-switch .toggl-label-right {
+    width: 24px;
 }
 
 section {
@@ -2698,4 +2712,92 @@ body.light .map-stat {
 body.light .map-stat-value,
 body.light .map-current {
     color: #1b2940;
+}
+
+body.light .search-form {
+    border-color: #cbd7e6;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(34, 61, 97, .06);
+}
+
+body.light .search-btn,
+body.light .search-input {
+    color: #314964;
+}
+
+body.light .search-results {
+    border-color: #cbd7e6;
+    background: #fff;
+}
+
+body.light .space-weather {
+    border-color: #cbd7e6;
+    background: linear-gradient(145deg, #fff, #f1f6fc);
+    box-shadow: 0 6px 18px rgba(34, 61, 97, .08);
+}
+
+body.light .space-weather-title h2,
+body.light .kp-reading,
+body.light .solar-wind-value,
+body.light .wellbeing-copy h3,
+body.light .wellbeing-copy strong {
+    color: #1b2940;
+}
+
+body.light .feed-status,
+body.light .space-eyebrow,
+body.light .kp-reading span,
+body.light .kp-levels,
+body.light .kp-bar-item b,
+body.light .kp-bar-item span,
+body.light .solar-wind-value small,
+body.light .wellbeing-copy p {
+    color: #526984;
+}
+
+body.light .feed-status {
+    border-color: #c3d2e3;
+}
+
+body.light .kp-index span.is-selected {
+    outline-color: #fff;
+    box-shadow: 0 0 0 2px #526984;
+}
+
+body.light .kp-chart {
+    border-color: #c3d2e3;
+    background: #f7faff;
+}
+
+body.light .solar-wind-card,
+body.light .flare-card {
+    border-color: #d1dae8;
+    background: #f7faff;
+}
+
+body.light .solar-tags span {
+    border-color: #c3d2e3;
+    background: #fff;
+    color: #314964;
+}
+
+body.light .wellbeing-impact {
+    border-color: #c3d2e3;
+    background: #edf4fb;
+}
+
+body.light .wellbeing-icon {
+    border-color: #d1dae8;
+    background: #e4edf7;
+    color: #3e7186;
+}
+
+body.light .wellbeing-copy em {
+    color: #397c60;
+}
+
+body.light .wellbeing-tags span {
+    border-color: #c3d2e3;
+    background: #fff;
+    color: #526984;
 }

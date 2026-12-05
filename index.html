@@ -18,7 +18,10 @@
         </a>
         <form class="search-form" action="/search" role="search">
             <button type="submit" class="search-btn" aria-label="search">
-                <svg class="search_icon"></svg>
+                <svg class="search_icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                    <path d="m16 16 5 5"></path>
+                </svg>
             </button>
             <input type="search" class="search-input" placeholder="Search city ..." autocomplete="off">
             <div class="search-results" role="listbox" hidden></div>
@@ -38,8 +41,8 @@
         <label class="toggle-switch theme-switch" aria-label="Toggle color theme">
             <input type="checkbox" class="toggleCheckBox">
             <span class="toggle-slaider">
-                <span class="toggl-label-left"></span>
-                <span class="toggl-label-right"></span>
+                <span class="toggl-label-left" aria-hidden="true">☀</span>
+                <span class="toggl-label-right" aria-hidden="true">☾</span>
             </span>
         </label>
         </div>

@@ -414,14 +414,14 @@ function updateWeatherDashboard(data) {
     visibilityCard.querySelector(".metric-note").textContent = visibilityLevel.note;
 
     const bars = visibilityCard.querySelectorAll(".visibility-bars i");
-    const filledBars = Math.round(Math.min(visibility, 10));
+    const filledBars = Math.round(Math.min(visibility, 20) / 2);
     bars.forEach((bar, index) => {
         bar.classList.toggle("is-filled", index < filledBars);
         bar.style.background = index < filledBars ? "#26bdec" : "transparent";
     });
     const marker = visibilityCard.querySelector(".visibility-scene circle");
     if (marker) {
-        marker.setAttribute("cx", String(142 * Math.min(visibility, 20) / 20));
+        marker.setAttribute("cx", String(8 + 156 * Math.min(visibility, 20) / 20));
     }
 
     updateAirQuality(current.air_quality);
