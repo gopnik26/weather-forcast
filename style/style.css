@@ -257,6 +257,17 @@ body.light {
     width: 24px;
 }
 
+.theme-switch .theme-icon svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
 section {
     display: grid;
     gap: 16px;
@@ -1784,9 +1795,11 @@ body>.container>section:nth-of-type(1) {
 }
 
 .sunrise-arc .sun-position {
-    fill: #ffad0a;
-    stroke: #dce5f3;
+    fill: #ffc02e;
+    stroke: #fff1bd;
     stroke-width: 4;
+    filter: drop-shadow(0 0 7px rgba(255, 184, 35, .9));
+    transition: opacity .25s ease;
 }
 
 .sunrise-times {
@@ -2070,6 +2083,24 @@ body>.container>section:nth-of-type(1) {
     padding: 2px 6px;
     border: 1px solid #dfb4aa;
     border-radius: 8px;
+}
+
+.storm-alert.is-quiet {
+    border-color: #9dcdb1;
+    background: #397c60;
+    color: #f2fff7;
+}
+
+.storm-alert.is-unsettled {
+    border-color: #e2c47d;
+    background: #92733d;
+    color: #fff9e9;
+}
+
+.storm-alert.is-storm {
+    border-color: #d59a91;
+    background: #9a5d60;
+    color: #fff2ef;
 }
 
 .kp-index,

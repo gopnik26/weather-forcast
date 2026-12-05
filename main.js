@@ -124,11 +124,13 @@ function updateSunPosition(sunrise, sunset, now = new Date(), timeZone = kyivTim
     const angle = Math.PI * (1 - progress);
     const x = 200 + 172 * Math.cos(angle);
     const y = 140 - 115 * Math.sin(angle);
+    const isDaylight = adjustedNow >= sunriseMinutes && adjustedNow < endMinutes;
 
     const card = document.querySelector(".sunrise-card");
     const sun = card.querySelector(".sun-position");
     sun.setAttribute("cx", x.toFixed(2));
     sun.setAttribute("cy", y.toFixed(2));
+    sun.style.opacity = isDaylight ? "1" : "0";
     card.dataset.sunrise = String(sunrise);
     card.dataset.sunset = String(sunset);
     card.dataset.timezone = timeZone;
@@ -665,8 +667,14 @@ function updateSpaceWeather(data) {
     const level = getKpLevel(kp);
     document.querySelector(".kp-reading").childNodes[0].nodeValue =
         `${roundedKp} `;
-    document.querySelector(".storm-alert").innerHTML =
-        `<span>⚠</span> Kp ${roundedKp} - ${level.name}` +
+    const stormAlert = document.querySelector(".storm-alert");
+    const isStorm = kp >= 5;
+    const isUnsettled = kp >= 4;
+    stormAlert.classList.toggle("is-storm", isStorm);
+    stormAlert.classList.toggle("is-unsettled", isUnsettled && !isStorm);
+    stormAlert.classList.toggle("is-quiet", !isUnsettled);
+    stormAlert.innerHTML =
+        `<span>${isStorm ? "⚠" : isUnsettled ? "!" : "✓"}</span> Kp ${roundedKp} - ${level.name}` +
         (level.g ? ` <b>${level.g}</b>` : "");
 
     document.querySelectorAll(".kp-index span").forEach((cell, index) => {
