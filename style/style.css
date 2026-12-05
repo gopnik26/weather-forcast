@@ -2801,3 +2801,47 @@ body.light .wellbeing-tags span {
     background: #fff;
     color: #526984;
 }
+
+body.light .metric-card {
+    border-color: #cbd7e6;
+    background: linear-gradient(145deg, #fff, #f8fbff);
+    box-shadow: 0 5px 14px rgba(34, 61, 97, .1);
+}
+
+body.light .metric-card .metric-title,
+body.light .metric-card .metric-value,
+body.light .metric-card .metric-value small,
+body.light .metric-card .metric-note,
+body.light .metric-card .metric-note strong,
+body.light .metric-card .metric-scale,
+body.light .metric-card .visibility-scale,
+body.light .metric-card .aqi-reading > span,
+body.light .metric-card .pressure-delta,
+body.light .sunrise-times,
+body.light .sunset-countdown,
+body.light .sunset-countdown strong,
+body.light .pressure-gauge text {
+    color: #263b56;
+}
+
+body.light .pressure-gauge .gauge-unit {
+    fill: #526984;
+}
+
+body.light .pressure-gauge text {
+    fill: #263b56;
+}
+
+body.light .pressure-gauge .gauge-needle {
+    stroke: #526984;
+}
+
+body.light .uv-index-card .dop-info-seg {
+    border-color: #c3d2e3;
+    background: #e8eef6;
+}
+
+body.light .uv-index-card .uv-index-bar .dop-info-seg.is-filled {
+    border-color: #559b7c;
+    background: #559b7c;
+}
