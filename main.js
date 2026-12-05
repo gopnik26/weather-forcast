@@ -271,7 +271,7 @@ function updateHourlyForecast(forecastDays, currentEpoch) {
         let icon = item.querySelector(".today-icon");
         if (icon.tagName.toLowerCase() === "svg") {
             const image = document.createElement("img");
-            image.className = "weather-hour-icon";
+            image.className = "today-icon weather-hour-icon";
             image.alt = "";
             icon.replaceWith(image);
             icon = image;
@@ -391,12 +391,8 @@ function updateWeatherDashboard(data) {
     const pressureCard = document.querySelector(".pressure-card");
     const pressureHpa = Number(current.pressure_mb);
     pressureCard.dataset.pressureHpa = String(pressureHpa);
-    updatePressureUnit(pressureHpa);
-    pressureCard.querySelector(".pressure-details .metric-badge").textContent = "Current";
-    pressureCard.querySelector(".pressure-details .metric-badge").classList.remove("badge-amber");
-    pressureCard.querySelector(".pressure-details .metric-badge").classList.add("badge-neutral");
-    pressureCard.querySelector(".pressure-delta").textContent = "Current reading";
     pressureCard.querySelector(".pressure-details .metric-note").textContent = "Atmospheric pressure.";
+    updatePressureUnit(pressureHpa);
 
     const visibilityCard = document.querySelector(".visibility-card");
     const visibility = Number(current.vis_km);
