@@ -219,6 +219,18 @@ body.light {
     font-weight: 700;
 }
 
+.temp-switch .toggle-slaider {
+    background: linear-gradient(90deg, #347b91 0 50%, var(--panel) 50%);
+}
+
+.temp-switch input:checked + .toggle-slaider {
+    background: linear-gradient(90deg, var(--panel) 0 50%, #347b91 50%);
+}
+
+.theme-switch input:checked + .toggle-slaider {
+    background: #347b91;
+}
+
 .theme-switch .toggle-slaider {
     min-width: 62px;
 }
@@ -1589,8 +1601,13 @@ body>.container>section:nth-of-type(1) {
     font-weight: 700;
 }
 
-.metric-unit-toggle span {
+.metric-unit-toggle button {
     padding: 5px 10px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
 }
 
 .metric-unit-toggle .selected {

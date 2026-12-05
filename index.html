@@ -178,7 +178,10 @@
                 <div class="metric-card-head">
                     <span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0M12 14l4-5M7 18h10"></path></svg></span>
                     <h3 class="metric-title">Pressure</h3>
-                    <div class="metric-unit-toggle"><span class="selected">hPa</span><span>mmHg</span></div>
+                    <div class="metric-unit-toggle" role="group" aria-label="Pressure units">
+                        <button type="button" class="selected" data-pressure-unit="hpa">hPa</button>
+                        <button type="button" data-pressure-unit="mmhg">mmHg</button>
+                    </div>
                 </div>
                 <div class="pressure-layout">
                     <svg class="pressure-gauge" viewBox="0 0 150 112" aria-hidden="true">

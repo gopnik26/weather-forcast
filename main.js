@@ -192,6 +192,19 @@ function iconUrl(path) {
     return url.href;
 }
 
+let temperatureUnit = localStorage.getItem("temperature-unit") || "C";
+let pressureUnit = "hpa";
+let latestWeatherData = null;
+
+function temperatureValue(celsius) {
+    const value = Number(celsius);
+    return temperatureUnit === "F" ? value * 9 / 5 + 32 : value;
+}
+
+function roundedTemperature(celsius) {
+    return `${rounded(temperatureValue(celsius))}°${temperatureUnit}`;
+}
+
 function updateForecast(forecastDays) {
     const rows = document.querySelectorAll(".week-row");
     const days = forecastDays.slice(0, rows.length);
@@ -213,8 +226,8 @@ function updateForecast(forecastDays) {
             ? "Today"
             : new Intl.DateTimeFormat("en", { weekday: "short" }).format(date);
         row.querySelector(".week-percent").textContent = `${day.day.daily_chance_of_rain}%`;
-        row.querySelector(".week-temp-min").textContent = `${rounded(day.day.mintemp_c)}°`;
-        row.querySelector(".week-temp-max").textContent = `${rounded(day.day.maxtemp_c)}°`;
+        row.querySelector(".week-temp-min").textContent = roundedTemperature(day.day.mintemp_c);
+        row.querySelector(".week-temp-max").textContent = roundedTemperature(day.day.maxtemp_c);
 
         let icon = row.querySelector(".week-icon");
         if (icon.tagName !== "IMG") {
@@ -253,7 +266,7 @@ function updateHourlyForecast(forecastDays, currentEpoch) {
 
         item.querySelector(".today-time").textContent = hour.time.slice(-5);
         item.querySelector(".today-percent").textContent = `${hour.chance_of_rain}%`;
-        item.querySelector(".today-temp").textContent = `${rounded(hour.temp_c)}°`;
+        item.querySelector(".today-temp").textContent = roundedTemperature(hour.temp_c);
 
         let icon = item.querySelector(".today-icon");
         if (icon.tagName.toLowerCase() === "svg") {
@@ -322,6 +335,7 @@ function updateAirQuality(airQuality) {
 }
 
 function updateWeatherDashboard(data) {
+    latestWeatherData = data;
     if (!data.current || !data.location || !data.forecast || !Array.isArray(data.forecast.forecastday) || !data.forecast.forecastday.length) {
         throw new TypeError("Weather API response is missing current conditions or forecast data.");
     }
@@ -336,9 +350,9 @@ function updateWeatherDashboard(data) {
     document.querySelector(".main-info-city").textContent = location.name;
     document.querySelector(".main-info-region").lastChild.textContent =
         `${location.country} · ${Number(location.lat).toFixed(2)}°, ${Number(location.lon).toFixed(2)}°`;
-    document.querySelector(".main-info-temp").textContent = `${rounded(current.temp_c)}°`;
+    document.querySelector(".main-info-temp").textContent = roundedTemperature(current.temp_c);
     document.querySelector(".main-info-desc").textContent = current.condition.text;
-    document.querySelector(".main-info-extra").textContent = `Feels like ${rounded(current.feelslike_c)}°`;
+    document.querySelector(".main-info-extra").textContent = `Feels like ${roundedTemperature(current.feelslike_c)}`;
     document.querySelector(".main-info-date-value").textContent =
         new Intl.DateTimeFormat("en", {
             weekday: "short",
@@ -370,11 +384,14 @@ function updateWeatherDashboard(data) {
         `translate(-50%, -50%) rotate(${windToDegree - 90}deg)`;
 
     const humidityCard = document.querySelector(".humidity-card");
-    humidityCard.querySelector(".badge-blue").textContent = `Dew point ${rounded(current.dewpoint_c)}°`;
+    humidityCard.querySelector(".badge-blue").textContent =
+        `Dew point ${roundedTemperature(current.dewpoint_c)}`;
     humidityCard.querySelector(".metric-note").textContent = "Current relative humidity.";
 
     const pressureCard = document.querySelector(".pressure-card");
-    pressureCard.querySelector(".gauge-pressure").textContent = rounded(current.pressure_mb);
+    const pressureHpa = Number(current.pressure_mb);
+    pressureCard.dataset.pressureHpa = String(pressureHpa);
+    updatePressureUnit(pressureHpa);
     pressureCard.querySelector(".pressure-details .metric-badge").textContent = "Current";
     pressureCard.querySelector(".pressure-details .metric-badge").classList.remove("badge-amber");
     pressureCard.querySelector(".pressure-details .metric-badge").classList.add("badge-neutral");
@@ -416,6 +433,43 @@ function updateWeatherDashboard(data) {
     updateHourlyForecast(forecastDays, location.localtime_epoch || current.last_updated_epoch);
 }
 
+function updatePressureUnit(pressureHpa) {
+    const card = document.querySelector(".pressure-card");
+    const value = pressureUnit === "mmhg"
+        ? pressureHpa * 0.750061683
+        : pressureHpa;
+    const unit = pressureUnit === "mmhg" ? "mmHg" : "hPa";
+
+    card.querySelector(".gauge-pressure").textContent =
+        pressureUnit === "mmhg" ? rounded(value) : rounded(value);
+    card.querySelector(".gauge-unit").textContent = unit;
+    card.querySelector(".pressure-delta").textContent =
+        `Current reading · ${rounded(value)} ${unit}`;
+
+    const pressureBadge = card.querySelector(".pressure-details .metric-badge");
+    const pressureLevel = pressureHpa < 1000
+        ? { label: "Low", badge: "badge-coral" }
+        : pressureHpa > 1025
+            ? { label: "High", badge: "badge-amber" }
+            : { label: "Normal", badge: "badge-green" };
+    pressureBadge.textContent = pressureLevel.label;
+    pressureBadge.classList.remove("badge-coral", "badge-amber", "badge-green", "badge-neutral");
+    pressureBadge.classList.add(pressureLevel.badge);
+
+    card.querySelectorAll(".metric-unit-toggle button").forEach(button => {
+        const selected = button.dataset.pressureUnit === pressureUnit;
+        button.classList.toggle("selected", selected);
+        button.setAttribute("aria-pressed", String(selected));
+    });
+
+    const progress = Math.max(0, Math.min(1, (pressureHpa - 950) / 100));
+    const angle = -135 + progress * 270;
+    card.querySelector(".gauge-needle").style.transform =
+        `rotate(${angle}deg)`;
+    card.querySelector(".gauge-needle").style.transformOrigin =
+        "75px 82px";
+}
+
 let weatherRequestId = 0;
 
 hourlyPrevButton.addEventListener("click", () => {
@@ -450,6 +504,33 @@ async function loadWeather(city = "Kyiv") {
 }
 
 window.loadWeather = loadWeather;
+
+const temperatureToggle = document.querySelector(".temp-switch input");
+temperatureToggle.checked = temperatureUnit === "F";
+temperatureToggle.addEventListener("change", () => {
+    temperatureUnit = temperatureToggle.checked ? "F" : "C";
+    localStorage.setItem("temperature-unit", temperatureUnit);
+    if (latestWeatherData) updateWeatherDashboard(latestWeatherData);
+});
+
+const themeToggle = document.querySelector(".theme-switch input");
+const savedTheme = localStorage.getItem("theme");
+if (savedTheme === "light") {
+    document.body.classList.add("light");
+    themeToggle.checked = true;
+}
+themeToggle.addEventListener("change", () => {
+    document.body.classList.toggle("light", themeToggle.checked);
+    localStorage.setItem("theme", themeToggle.checked ? "light" : "dark");
+});
+
+document.querySelectorAll(".metric-unit-toggle button").forEach(button => {
+    button.addEventListener("click", () => {
+        pressureUnit = button.dataset.pressureUnit;
+        const pressureHpa = Number(document.querySelector(".pressure-card").dataset.pressureHpa);
+        if (Number.isFinite(pressureHpa)) updatePressureUnit(pressureHpa);
+    });
+});
 
 const searchInput = document.querySelector(".search-input");
 const searchResults = document.querySelector(".search-results");
