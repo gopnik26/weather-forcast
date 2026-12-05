@@ -426,7 +426,7 @@ body.light .map {
 
 .main-info-anim {
     position: relative;
-    transition: background .7s ease;
+    transition: background .45s ease;
 }
 
 .week-weather {
@@ -1160,18 +1160,18 @@ body>.container>section:nth-of-type(1) {
     opacity: 0;
     transform-box: fill-box;
     transform-origin: center;
-    transition: opacity .65s ease, transform .65s ease;
+    transition: opacity .45s ease, transform .45s ease;
 }
 
 .weather-scene .scene-sun {
     filter: drop-shadow(0 0 12px rgba(255, 190, 48, .5));
-    transform: scale(.96);
+    transform: scale(.99);
 }
 
 .weather-scene .scene-moon {
     fill: #f3edc8;
     filter: drop-shadow(0 0 10px rgba(204, 218, 241, .35));
-    transform: scale(.96);
+    transform: scale(.99);
 }
 
 .weather-scene .scene-stars {
@@ -1186,7 +1186,7 @@ body>.container>section:nth-of-type(1) {
     stroke: rgba(110, 139, 170, .42);
     stroke-width: 2;
     filter: drop-shadow(0 12px 15px rgba(36, 61, 89, .14));
-    transform: translateY(6px);
+    transform: translateY(2px);
 }
 
 .weather-scene .scene-rain,
@@ -1196,7 +1196,7 @@ body>.container>section:nth-of-type(1) {
     stroke: #56b9e8;
     stroke-linecap: round;
     stroke-width: 4;
-    transform: translateY(-4px);
+    transform: translateY(-2px);
 }
 
 .weather-scene .scene-snow {
@@ -1209,7 +1209,7 @@ body>.container>section:nth-of-type(1) {
     stroke: #fff0a6;
     stroke-linejoin: round;
     stroke-width: 2;
-    transform: translateY(-4px);
+    transform: translateY(-2px);
 }
 
 .weather-scene .scene-fog {
@@ -2653,7 +2653,7 @@ body.light .today-weather {
     background:
         radial-gradient(circle at 55% 48%, var(--weather-glow), transparent 9rem),
         linear-gradient(145deg, rgba(28, 48, 77, .2), rgba(20, 34, 57, .08));
-    transition: background .7s ease;
+    transition: background .45s ease;
 }
 
 .main-info-anim[data-weather="cloudy"],
