@@ -336,6 +336,38 @@ function updateAirQuality(airQuality) {
     card.querySelector(".metric-note").textContent = `${labels[value - 1]}. US EPA air quality index.`;
 }
 
+const THUNDER_WEATHER_CODES = new Set([1087, 1273, 1276, 1279, 1282]);
+const RAIN_WEATHER_CODES = new Set([
+    1063, 1072, 1150, 1153, 1168, 1171, 1180, 1183, 1186, 1189, 1192, 1195,
+    1198, 1201, 1240, 1243, 1246, 1249, 1252, 1261, 1264,
+]);
+const SNOW_WEATHER_CODES = new Set([
+    1066, 1069, 1114, 1117, 1204, 1207, 1210, 1213, 1216, 1219, 1222, 1225,
+    1237, 1255, 1258,
+]);
+const FOG_WEATHER_CODES = new Set([1030, 1135, 1147]);
+
+function updateWeatherScene(condition, isDay) {
+    const code = Number(condition.code);
+    const weather = THUNDER_WEATHER_CODES.has(code)
+        ? "thunder"
+        : RAIN_WEATHER_CODES.has(code)
+            ? "rain"
+            : SNOW_WEATHER_CODES.has(code)
+                ? "snow"
+                : FOG_WEATHER_CODES.has(code)
+                    ? "fog"
+                    : code === 1000
+                        ? "clear"
+                        : code === 1003
+                            ? "partly-cloudy"
+                            : "cloudy";
+
+    const scene = document.querySelector(".main-info-anim");
+    scene.dataset.weather = weather;
+    scene.dataset.day = Number(isDay) === 1 ? "true" : "false";
+}
+
 function updateWeatherDashboard(data) {
     latestWeatherData = data;
     if (!data.current || !data.location || !data.forecast || !Array.isArray(data.forecast.forecastday) || !data.forecast.forecastday.length) {
@@ -352,6 +384,7 @@ function updateWeatherDashboard(data) {
     document.querySelector(".main-info-city").textContent = location.name;
     document.querySelector(".main-info-region").lastChild.textContent =
         `${location.country} · ${Number(location.lat).toFixed(2)}°, ${Number(location.lon).toFixed(2)}°`;
+    updateWeatherScene(current.condition, current.is_day);
     document.querySelector(".main-info-temp").textContent = roundedTemperature(current.temp_c);
     document.querySelector(".main-info-desc").textContent = current.condition.text;
     document.querySelector(".main-info-extra").textContent = `Feels like ${roundedTemperature(current.feelslike_c)}`;

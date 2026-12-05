@@ -70,7 +70,37 @@
                         <span class="main-info-pill">💨 12 km/h wind</span>
                     </div>
                 </div>
-                <div class="main-info-anim"><div class="main-info-canvas" aria-hidden="true"></div></div>
+                <div class="main-info-anim" data-weather="partly-cloudy" data-day="true">
+                    <svg class="weather-scene" viewBox="0 0 280 230" aria-hidden="true">
+                        <defs>
+                            <radialGradient id="scene-sun-gradient">
+                                <stop offset="0" stop-color="#fff28a"></stop>
+                                <stop offset=".72" stop-color="#ffd34f"></stop>
+                                <stop offset="1" stop-color="#ffb629"></stop>
+                            </radialGradient>
+                            <linearGradient id="scene-cloud-gradient" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#f8fbff"></stop>
+                                <stop offset="1" stop-color="#c5d5e7"></stop>
+                            </linearGradient>
+                        </defs>
+                        <g class="scene-stars">
+                            <path d="M75 48v8m-4-4h8M137 35v6m-3-3h6M175 76v6m-3-3h6"></path>
+                        </g>
+                        <circle class="scene-sun" cx="197" cy="73" r="34" fill="url(#scene-sun-gradient)"></circle>
+                        <path class="scene-moon" d="M202 40a34 34 0 1 0 31 54 28 28 0 0 1-31-54Z"></path>
+                        <path class="scene-cloud" d="M67 169c-18 0-32-14-32-32s14-32 32-32c6-23 27-39 51-39 27 0 49 18 53 43 20 1 36 17 36 37 0 21-17 38-38 38H67Z"></path>
+                        <g class="scene-rain">
+                            <path d="m86 190-7 15m38-15-7 15m39-15-7 15m38-15-7 15"></path>
+                        </g>
+                        <g class="scene-snow">
+                            <path d="M83 190v18m-8-14 16 10m0-10-16 10m45-14v18m-8-14 16 10m0-10-16 10m37-14v18m-8-14 16 10m0-10-16 10"></path>
+                        </g>
+                        <path class="scene-lightning" d="m144 174-15 24h13l-6 20 22-29h-14l8-15Z"></path>
+                        <g class="scene-fog">
+                            <path d="M51 193h145m-130 12h126"></path>
+                        </g>
+                    </svg>
+                </div>
             </div>
             <div class="week-weather">
                 <div class="week-header"><svg class="week-header-icon"></svg>                                <h3 class="week-title">7-day forecast</h3></div>
