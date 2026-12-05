@@ -431,6 +431,72 @@ async function loadWeather(city = "Kyiv") {
 
 window.loadWeather = loadWeather;
 
+const searchInput = document.querySelector(".search-input");
+const searchResults = document.querySelector(".search-results");
+let searchRequestId = 0;
+let searchTimer = null;
+
+function hideSearchResults() {
+    searchResults.hidden = true;
+    searchResults.replaceChildren();
+}
+
+async function searchLocations(query) {
+    const requestId = ++searchRequestId;
+    if (query.length < 2) {
+        hideSearchResults();
+        return;
+    }
+
+    try {
+        const response = await fetch(`/api/search?q=${encodeURIComponent(query)}`);
+        const locations = await response.json();
+        if (!response.ok) throw new Error(locations.error || "Location search failed.");
+        if (requestId !== searchRequestId) return;
+
+        searchResults.replaceChildren();
+        locations.slice(0, 8).forEach(location => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "search-result";
+            button.setAttribute("role", "option");
+
+            const name = document.createElement("strong");
+            name.textContent = location.name;
+            const details = document.createElement("span");
+            details.textContent = [location.region, location.country].filter(Boolean).join(", ");
+            button.append(name, details);
+
+            button.addEventListener("click", () => {
+                searchInput.value = location.name;
+                hideSearchResults();
+                loadWeather(location.name);
+            });
+            searchResults.append(button);
+        });
+        searchResults.hidden = locations.length === 0;
+    } catch (error) {
+        if (requestId === searchRequestId) {
+            hideSearchResults();
+            console.error("Location search failed:", error);
+        }
+    }
+}
+
+searchInput.addEventListener("input", () => {
+    window.clearTimeout(searchTimer);
+    const query = searchInput.value.trim();
+    searchTimer = window.setTimeout(() => searchLocations(query), 350);
+});
+
+searchInput.addEventListener("keydown", event => {
+    if (event.key === "Escape") hideSearchResults();
+});
+
+document.addEventListener("click", event => {
+    if (!event.target.closest(".search-form")) hideSearchResults();
+});
+
 function getKpLevel(kp) {
     if (kp >= 5) {
         const storm = [
@@ -591,7 +657,9 @@ function updateSpaceWeather(data) {
 
 async function loadSpaceWeather() {
     try {
-        const response = await fetch("/api/space-weather");
+        const response = await fetch(`/api/space-weather?t=${Date.now()}`, {
+            cache: "no-store",
+        });
         const data = await response.json();
         if (!response.ok) throw new Error(data.error || "Space-weather API error.");
         updateSpaceWeather(data);

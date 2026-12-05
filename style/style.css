@@ -78,6 +78,7 @@ body.light {
 }
 
 .search-form {
+    position: relative;
     height: 42px;
     max-width: 560px;
     width: 100%;
@@ -123,6 +124,51 @@ body.light {
 
 .search-input::placeholder {
     color: var(--muted);
+}
+
+.search-results {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 100%;
+    max-height: 280px;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--panel);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, .28);
+}
+
+.search-result {
+    width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+}
+
+.search-result:last-child {
+    border-bottom: 0;
+}
+
+.search-result:hover,
+.search-result:focus-visible {
+    background: var(--panel-3);
+}
+
+.search-result strong,
+.search-result span {
+    display: block;
+}
+
+.search-result span {
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 12px;
 }
 
 .controlpanel {
