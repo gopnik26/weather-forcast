@@ -227,11 +227,37 @@ body.light {
 }
 
 .temp-switch .toggle-slaider {
+    box-sizing: border-box;
+    width: 78px;
+    min-width: 78px;
+    height: 36px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0;
+    border-radius: 18px;
     background: linear-gradient(90deg, #347b91 0 50%, var(--panel) 50%);
+    transition: background .28s ease, border-color .28s ease;
 }
 
 .temp-switch input:checked + .toggle-slaider {
     background: linear-gradient(90deg, var(--panel) 0 50%, #347b91 50%);
+}
+
+.temp-switch .toggl-label-left,
+.temp-switch .toggl-label-right {
+    width: auto;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+    line-height: 1;
+    transition: color .28s ease;
+}
+
+.temp-switch input:not(:checked) + .toggle-slaider .toggl-label-left,
+.temp-switch input:checked + .toggle-slaider .toggl-label-right {
+    color: #fff;
 }
 
 .theme-switch input:checked + .toggle-slaider {
@@ -401,6 +427,7 @@ body.light .map {
 .main-info-anim {
     position: relative;
     background: radial-gradient(circle at 55% 48%, rgba(255, 202, 105, .15), transparent 9rem);
+    transition: background .7s ease;
 }
 
 .main-info-canvas {
@@ -1119,7 +1146,7 @@ body>.container>section:nth-of-type(1) {
 .main-info-anim {
     overflow: hidden;
     background:
-        radial-gradient(circle at 54% 46%, rgba(255, 200, 107, .28) 0 74px, transparent 75px),
+        radial-gradient(circle at 54% 46%, rgba(255, 200, 107, .35) 0 74px, transparent 75px),
         linear-gradient(145deg, transparent 40%, rgba(96, 164, 193, .05));
 }
 
@@ -1135,7 +1162,9 @@ body>.container>section:nth-of-type(1) {
     width: 150px;
     height: 150px;
     border-radius: 50%;
-    background: radial-gradient(circle, #ffc86b 0 25%, rgba(255, 200, 107, .22) 26% 48%, transparent 49%);
+    background: radial-gradient(circle, #ffd64f 0 25%, rgba(255, 200, 107, .32) 26% 48%, transparent 49%);
+    filter: drop-shadow(0 0 12px rgba(255, 190, 48, .42));
+    animation: sun-glow 4s ease-in-out infinite alternate;
 }
 
 .main-info-canvas::after {
@@ -1146,6 +1175,28 @@ body>.container>section:nth-of-type(1) {
     font-size: 118px;
     color: rgba(205, 217, 235, .82);
     filter: drop-shadow(0 14px 20px rgba(0, 0, 0, .18));
+    animation: cloud-drift 7s ease-in-out infinite alternate;
+}
+
+@keyframes sun-glow {
+    from { transform: scale(.97); }
+    to { transform: scale(1.04); }
+}
+
+@keyframes cloud-drift {
+    from { transform: translateX(0); }
+    to { transform: translateX(7px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .main-info-anim {
+        transition: none;
+    }
+
+    .main-info-canvas::before,
+    .main-info-canvas::after {
+        animation: none;
+    }
 }
 
 .dop-info {
@@ -2528,7 +2579,7 @@ body>.container>section:nth-of-type(1) {
 
 .main-info-anim {
     background:
-        radial-gradient(circle at 55% 48%, rgba(255, 202, 105, .22), transparent 9rem),
+        radial-gradient(circle at 55% 48%, rgba(255, 202, 105, .31), transparent 9rem),
         linear-gradient(145deg, rgba(28, 48, 77, .35), rgba(20, 34, 57, .15));
 }
 
@@ -2571,7 +2622,7 @@ body.light .today-weather {
 
 body.light .main-info-anim {
     background:
-        radial-gradient(circle at 55% 48%, rgba(255, 202, 105, .25), transparent 9rem),
+        radial-gradient(circle at 55% 48%, rgba(255, 202, 105, .34), transparent 9rem),
         linear-gradient(145deg, rgba(227, 239, 253, .65), rgba(255, 255, 255, .15));
 }
 
