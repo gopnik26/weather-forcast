@@ -1320,9 +1320,22 @@ body>.container>section:nth-of-type(1) {
 }
 
 .theme-switch .theme-icon {
+    position: absolute;
+    top: 50%;
+    width: 50%;
+    height: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
+    transform: translateY(-50%);
+}
+
+.theme-switch .toggl-label-left.theme-icon {
+    left: 0;
+}
+
+.theme-switch .toggl-label-right.theme-icon {
+    right: 0;
 }
 
 .theme-switch .toggle-slaider::before,
